@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plataforma de Gestión de Activos · ACT010-B</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="kicker">UTFSM · Sede Viña del Mar · Gestión de Activos ACT010-B</div>
+    <h1>Del CMMS simulado a una plataforma de gestión de activos</h1>
+  </div>
+  <div class="dataset">
+    <label class="switch" title="Agrega 07_Lote_prueba.csv a una copia de la base y recalcula todo">
+      <input type="checkbox" id="chkLote"><span class="slider"></span>
+      <span class="swlbl">Incorporar lote de prueba</span>
+    </label>
+    <span id="dsBadge" class="badge">Versión: Base</span>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="carga" class="active">1 · Carga y control</button>
+  <button data-tab="indicadores">2 · Indicadores</button>
+  <button data-tab="malos">3 · Malos actores</button>
+  <button data-tab="intervencion">4 · Intervención</button>
+  <button data-tab="validacion">5 · Validación vs Excel</button>
+  <button data-tab="ia">6 · Uso de IA</button>
+</nav>
+
+<section class="filters" id="filters">
+  <div class="fgroup"><label>Mes creación desde</label><select id="fDesde"></select></div>
+  <div class="fgroup"><label>hasta</label><select id="fHasta"></select></div>
+  <div class="fgroup"><label>Área</label><select id="fArea"><option value="">Todas</option></select></div>
+  <div class="fgroup"><label>Familia (tipo de equipo)</label><select id="fTipo"><option value="">Todas</option></select></div>
+  <button id="fReset" class="ghost">Quitar filtros</button>
+  <div class="fdesc" id="fDesc"></div>
+</section>
+
+<main>
+  <section id="tab-carga" class="tab active"></section>
+  <section id="tab-indicadores" class="tab"></section>
+  <section id="tab-malos" class="tab"></section>
+  <section id="tab-intervencion" class="tab"></section>
+  <section id="tab-validacion" class="tab"></section>
+  <section id="tab-ia" class="tab"></section>
+</main>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box">
+    <div class="modal-head"><h3 id="mTitle"></h3><div><button id="mCsv" class="ghost">Descargar CSV</button><button id="mClose" class="ghost">Cerrar ✕</button></div></div>
+    <p id="mSub" class="muted"></p>
+    <div class="modal-body" id="mBody"></div>
+  </div>
+</div>
+
+<footer class="foot">Plataforma estática (HTML + JavaScript, sin servidor). Los cálculos se ejecutan en el navegador a partir de los CSV del CMMS simulado. Integrantes: Adolfo Pakomio Forno · Joaquín Pastén · Benjamín Martínez · Sebastián Cortés.</footer>
+
+<script src="js/core.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/content.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
