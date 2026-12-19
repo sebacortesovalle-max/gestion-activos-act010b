@@ -505,34 +505,11 @@
     $('#btnLote').addEventListener('click', () => { $('#chkLote').checked = !S.useLote; $('#chkLote').dispatchEvent(new Event('change')); });
   }
 
-  /* ========================== 6. Uso de IA ============================ */
-  function renderIA() {
-    $('#tab-ia').innerHTML = `
-    <div class="card"><h2>Tres interacciones con IA</h2><div class="muted small">Qué se solicitó, qué se recibió, qué se probó y qué decidió el equipo.</div>
-      <div class="tbl-wrap" style="margin-top:6px"><table><thead><tr><th>#</th><th>Solicitado</th><th>Recibido</th><th>Probado</th><th>Decisión del equipo</th></tr></thead><tbody>
-      ${TEAM.ia.map(x => `<tr><td>${x.n}</td><td>${esc(x.solicitado)}</td><td>${esc(x.recibido)}</td><td>${esc(x.probado)}</td><td>${esc(x.decision)}</td></tr>`).join('')}</tbody></table></div></div>
-    <div class="grid2">
-      <div class="card"><h3>Cómo repetir la demostración</h3><ol class="steps">
-        <li>Abrir la plataforma (GitHub Pages o local con <span class="formula">serve.ps1</span>).</li>
-        <li><b>Carga y control</b>: revisar 1.587 filas, 327 admitidos, 55 pendientes; rastrear la OT 4500731 (detención &gt; duración).</li>
-        <li><b>Indicadores</b>: cambiar el período o la familia; hacer clic en un indicador para ver sus registros.</li>
-        <li><b>Malos actores</b>: alternar los tres Pareto, filtrar bombas y leer el Jack Knife; contrastar con la matriz.</li>
-        <li><b>Intervención</b>: seguir FM-01 → ruta RCM → TF-01 → programa → seguimiento.</li>
-        <li><b>Validación</b>: activar el lote y explicar cada cambio, incluido el duplicado.</li></ol></div>
-      <div class="card"><h3>Arquitectura</h3><ul class="small">
-        <li><span class="formula">js/core.js</span>: reglas de cálculo puras (lectura CSV, cohorte, indicadores, Pareto, Jack Knife, criticidad, programa, economía).</li>
-        <li><span class="formula">js/content.js</span>: decisiones del equipo tomadas del Excel (FMECA, RCM, plan, OT, seguimiento, valores de validación).</li>
-        <li><span class="formula">js/charts.js</span>: gráficos SVG propios (Pareto, Jack Knife log-log, tendencia, Gantt, matriz).</li>
-        <li><span class="formula">js/app.js</span>: interfaz, filtros, trazabilidad y validación.</li>
-        <li><span class="formula">data/</span>: los 8 CSV originales sin modificar.</li></ul></div>
-    </div>`;
-  }
-
   /* ------------------------------ Render ------------------------------ */
   function renderAll() {
     for (const k in TRACE) delete TRACE[k];
     $('#fDesc').textContent = filterDesc();
-    renderCarga(); renderIndicadores(); renderMalos(); renderIntervencion(); renderValidacion(); renderIA();
+    renderCarga(); renderIndicadores(); renderMalos(); renderIntervencion(); renderValidacion();
   }
 
   document.addEventListener('click', e => {
